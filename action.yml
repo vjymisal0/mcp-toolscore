@@ -1,0 +1,80 @@
+name: mcp-score
+description: Lighthouse for MCP servers. Score tool definitions, measure context tokens, and fail CI past a budget.
+author: vjymisal0
+branding:
+  icon: activity
+  color: green
+
+inputs:
+  command:
+    description: 'Command that starts a stdio MCP server, e.g. "node dist/index.js". Use one of command, url, file.'
+    required: false
+  url:
+    description: Streamable HTTP URL of a running MCP server.
+    required: false
+  file:
+    description: Path to a saved tools/list JSON result.
+    required: false
+  max-tokens:
+    description: Fail if all tool definitions together exceed this many tokens.
+    required: false
+  min-score:
+    description: Fail if the score is below this (0-100).
+    required: false
+  fail-on:
+    description: 'Fail on findings of this severity or worse: error, warn, info, never.'
+    required: false
+    default: error
+  badge:
+    description: Path to write an SVG badge to.
+    required: false
+  timeout:
+    description: Milliseconds to wait for the server.
+    required: false
+    default: '30000'
+  version:
+    description: mcp-score version to run.
+    required: false
+    default: '0.1.0'
+
+outputs:
+  score:
+    description: Score 0-100.
+    value: ${{ steps.score.outputs.score }}
+  tokens:
+    description: Estimated tokens of all tool definitions.
+    value: ${{ steps.score.outputs.tokens }}
+
+runs:
+  using: composite
+  steps:
+    - id: score
+      shell: bash
+      env:
+        IN_COMMAND: ${{ inputs.command }}
+        IN_URL: ${{ inputs.url }}
+        IN_FILE: ${{ inputs.file }}
+        IN_MAX_TOKENS: ${{ inputs.max-tokens }}
+        IN_MIN_SCORE: ${{ inputs.min-score }}
+        IN_FAIL_ON: ${{ inputs.fail-on }}
+        IN_BADGE: ${{ inputs.badge }}
+        IN_TIMEOUT: ${{ inputs.timeout }}
+        IN_VERSION: ${{ inputs.version }}
+      run: |
+        set -uo pipefail
+        args=(--fail-on "$IN_FAIL_ON" --timeout "$IN_TIMEOUT")
+        [ -n "$IN_MAX_TOKENS" ] && args+=(--max-tokens "$IN_MAX_TOKENS")
+        [ -n "$IN_MIN_SCORE" ] && args+=(--min-score "$IN_MIN_SCORE")
+        [ -n "$IN_BADGE" ] && args+=(--badge "$IN_BADGE")
+        if [ -n "$IN_FILE" ]; then src=(--file "$IN_FILE")
+        elif [ -n "$IN_URL" ]; then src=(--url "$IN_URL")
+        elif [ -n "$IN_COMMAND" ]; then read -r -a cmd <<< "$IN_COMMAND"; src=(-- "${cmd[@]}")
+        else echo "::error::mcp-score: set one of command, url, file"; exit 2; fi
+
+        npx -y "mcp-score@$IN_VERSION" --markdown "${args[@]}" "${src[@]}" > mcp-score.md
+        code=$?
+        cat mcp-score.md
+        cat mcp-score.md >> "$GITHUB_STEP_SUMMARY"
+        head -1 mcp-score.md | sed -nE 's/.*MCP score: ([0-9]+)\/100.*/score=\1/p' >> "$GITHUB_OUTPUT"
+        sed -nE '3s/^\*\*[0-9]+ tools · ~([0-9,]+) tokens.*/\1/p' mcp-score.md | tr -d , | sed 's/^/tokens=/' >> "$GITHUB_OUTPUT"
+        exit $code

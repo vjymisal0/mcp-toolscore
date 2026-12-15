@@ -1,0 +1,70 @@
+{
+  "name": "mcp-score",
+  "version": "0.1.0",
+  "description": "Lighthouse for MCP servers: measure the context tokens your tool definitions cost, lint tool quality, get a 0-100 score, and fail CI past a budget.",
+  "author": "vjymisal0",
+  "homepage": "https://github.com/vjymisal0/mcp-score#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/vjymisal0/mcp-score.git"
+  },
+  "bugs": {
+    "url": "https://github.com/vjymisal0/mcp-score/issues"
+  },
+  "type": "module",
+  "bin": {
+    "mcp-score": "bin/mcp-score.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "bin",
+    "action.yml",
+    "THIRD_PARTY_NOTICES.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs && tsc -p tsconfig.json --emitDeclarationOnly",
+    "test": "node --import tsx --test test/*.test.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "lint",
+    "linter",
+    "tokens",
+    "context-window",
+    "tool-definitions",
+    "ci",
+    "github-action",
+    "llm",
+    "ai-agents",
+    "claude",
+    "lighthouse"
+  ],
+  "license": "MIT",
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/cross-spawn": "^6.0.6",
+    "@types/node": "^20.19.43",
+    "cross-spawn": "^7.1.2",
+    "esbuild": "^0.28.2",
+    "gpt-tokenizer": "^4.1.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  }
+}
