@@ -1,4 +1,4 @@
-name: mcp-score
+name: mcp-toolscore
 description: Lighthouse for MCP servers. Score tool definitions, measure context tokens, and fail CI past a budget.
 author: vjymisal0
 branding:
@@ -33,7 +33,7 @@ inputs:
     required: false
     default: '30000'
   version:
-    description: mcp-score version to run.
+    description: mcp-toolscore version to run.
     required: false
     default: '0.1.0'
 
@@ -69,12 +69,12 @@ runs:
         if [ -n "$IN_FILE" ]; then src=(--file "$IN_FILE")
         elif [ -n "$IN_URL" ]; then src=(--url "$IN_URL")
         elif [ -n "$IN_COMMAND" ]; then read -r -a cmd <<< "$IN_COMMAND"; src=(-- "${cmd[@]}")
-        else echo "::error::mcp-score: set one of command, url, file"; exit 2; fi
+        else echo "::error::mcp-toolscore: set one of command, url, file"; exit 2; fi
 
-        npx -y "mcp-score@$IN_VERSION" --markdown "${args[@]}" "${src[@]}" > mcp-score.md
+        npx -y "mcp-toolscore@$IN_VERSION" --markdown "${args[@]}" "${src[@]}" > mcp-toolscore.md
         code=$?
-        cat mcp-score.md
-        cat mcp-score.md >> "$GITHUB_STEP_SUMMARY"
-        head -1 mcp-score.md | sed -nE 's/.*MCP score: ([0-9]+)\/100.*/score=\1/p' >> "$GITHUB_OUTPUT"
-        sed -nE '3s/^\*\*[0-9]+ tools · ~([0-9,]+) tokens.*/\1/p' mcp-score.md | tr -d , | sed 's/^/tokens=/' >> "$GITHUB_OUTPUT"
+        cat mcp-toolscore.md
+        cat mcp-toolscore.md >> "$GITHUB_STEP_SUMMARY"
+        head -1 mcp-toolscore.md | sed -nE 's/.*MCP score: ([0-9]+)\/100.*/score=\1/p' >> "$GITHUB_OUTPUT"
+        sed -nE '3s/^\*\*[0-9]+ tools · ~([0-9,]+) tokens.*/\1/p' mcp-toolscore.md | tr -d , | sed 's/^/tokens=/' >> "$GITHUB_OUTPUT"
         exit $code

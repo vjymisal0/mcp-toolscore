@@ -60,7 +60,7 @@ test('--json prints a parseable report', async () => {
 });
 
 test('--markdown and --badge', async () => {
-  const dir = mkdtempSync(join(tmpdir(), 'mcp-score-'));
+  const dir = mkdtempSync(join(tmpdir(), 'mcp-toolscore-'));
   const badge = join(dir, 'b.svg');
   const r = await cli(['--markdown', '--badge', badge, '--file', fx('tools-array.json')]);
   assert.equal(r.code, 0);

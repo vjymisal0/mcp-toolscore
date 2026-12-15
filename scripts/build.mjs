@@ -1,6 +1,6 @@
 // Bundle the library + CLI into one dependency-free ESM file.
 // gpt-tokenizer's o200k encoder and cross-spawn are inlined (both permissive licenses;
-// see THIRD_PARTY_NOTICES.md), so `npx mcp-score` installs a single small package.
+// see THIRD_PARTY_NOTICES.md), so `npx mcp-toolscore` installs a single small package.
 import { build } from 'esbuild';
 import { rmSync } from 'node:fs';
 

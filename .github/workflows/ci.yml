@@ -32,6 +32,6 @@ jobs:
       - run: npm test
       - run: npm run build
       - name: Score the fixture server with the built CLI
-        run: node bin/mcp-score.js --min-score 90 -- node test/fixtures/server.mjs
+        run: node bin/mcp-toolscore.js --min-score 90 -- node test/fixtures/server.mjs
       - name: Package contents
         run: npm pack --dry-run

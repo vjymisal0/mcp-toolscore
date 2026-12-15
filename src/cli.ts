@@ -15,12 +15,12 @@ export interface IO {
   stderr: Writable;
 }
 
-const HELP = `mcp-score ${VERSION} — Lighthouse for MCP servers
+const HELP = `mcp-toolscore ${VERSION} — Lighthouse for MCP servers
 
 Usage:
-  mcp-score [options] -- <command> [args...]   score a stdio server
-  mcp-score [options] --url <url>              score a Streamable HTTP server
-  mcp-score [options] --file <tools.json>      score a saved tools/list result
+  mcp-toolscore [options] -- <command> [args...]   score a stdio server
+  mcp-toolscore [options] --url <url>              score a Streamable HTTP server
+  mcp-toolscore [options] --file <tools.json>      score a saved tools/list result
 
 Output:
   --json                 print the report as JSON
@@ -46,9 +46,9 @@ Exit codes: 0 pass, 1 gate failed, 2 usage or connection error.
 Token counts are estimates (o200k tokenizer).
 
 Examples:
-  npx mcp-score -- node dist/index.js
-  npx mcp-score --min-score 80 --max-tokens 8000 -- npx -y @modelcontextprotocol/server-everything
-  npx mcp-score --url http://localhost:3000/mcp -H "Authorization: Bearer $TOKEN"
+  npx mcp-toolscore -- node dist/index.js
+  npx mcp-toolscore --min-score 80 --max-tokens 8000 -- npx -y @modelcontextprotocol/server-everything
+  npx mcp-toolscore --url http://localhost:3000/mcp -H "Authorization: Bearer $TOKEN"
 `;
 
 const FAIL_LEVELS = ['error', 'warn', 'info', 'never'] as const;
@@ -153,7 +153,7 @@ export async function run(argv: string[], io: IO): Promise<number> {
     opts = parse(argv);
   } catch (e) {
     if (e instanceof UsageError) {
-      io.stderr.write(`mcp-score: ${e.message}\nRun "mcp-score --help" for usage.\n`);
+      io.stderr.write(`mcp-toolscore: ${e.message}\nRun "mcp-toolscore --help" for usage.\n`);
       return 2;
     }
     throw e;
@@ -172,11 +172,11 @@ export async function run(argv: string[], io: IO): Promise<number> {
     loaded = await loadTools(opts.target, { timeoutMs: opts.timeoutMs });
   } catch (e) {
     if (e instanceof SourceError) {
-      io.stderr.write(`mcp-score: ${e.message}\n`);
+      io.stderr.write(`mcp-toolscore: ${e.message}\n`);
       if (e.stderr) io.stderr.write(`\nServer stderr (last lines):\n${e.stderr.replace(/^/gm, '  ')}\n`);
       return 2;
     }
-    io.stderr.write(`mcp-score: unexpected error: ${(e as Error)?.message ?? String(e)}\n`);
+    io.stderr.write(`mcp-toolscore: unexpected error: ${(e as Error)?.message ?? String(e)}\n`);
     return 2;
   }
 
@@ -192,14 +192,14 @@ export async function run(argv: string[], io: IO): Promise<number> {
     try {
       await writeFile(opts.badge, badgeSvg(report));
     } catch (e) {
-      io.stderr.write(`mcp-score: cannot write badge to ${opts.badge}: ${(e as Error).message}\n`);
+      io.stderr.write(`mcp-toolscore: cannot write badge to ${opts.badge}: ${(e as Error).message}\n`);
       return 2;
     }
   }
 
   const failures = gateFailures(report, opts);
   if (failures.length) {
-    io.stderr.write(`✖ mcp-score gate failed: ${failures.join('; ')}\n`);
+    io.stderr.write(`✖ mcp-toolscore gate failed: ${failures.join('; ')}\n`);
     return 1;
   }
   return 0;

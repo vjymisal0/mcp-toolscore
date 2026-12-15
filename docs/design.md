@@ -1,4 +1,7 @@
-# mcp-score — design
+# mcp-toolscore — design
+
+## Name
+Published as `mcp-toolscore`: npm rejected `mcp-score` as too similar to `mcps-core`.
 
 ## Intent
 "Lighthouse for MCP servers." A CLI that MCP server **authors** run locally and in CI.
@@ -6,10 +9,10 @@ It connects to their server, measures how many context tokens its tool definitio
 lints tool quality, prints a 0–100 score, and fails the build past a budget.
 Why: every agent loads all tool definitions into context every turn; bloated or vague
 tools cost users money and make models pick the wrong tool. Nobody gates this in CI.
-Downloads come from `npx mcp-score` running on every PR.
+Downloads come from `npx mcp-toolscore` running on every PR.
 
 ## Goals
-- `npx mcp-score -- <command> [args]` (stdio) and `npx mcp-score --url <http-url>` (Streamable HTTP).
+- `npx mcp-toolscore -- <command> [args]` (stdio) and `npx mcp-toolscore --url <http-url>` (Streamable HTTP).
 - `--file tools.json` to score a static `tools/list` result (no server needed; also used by tests).
 - Per-tool and total token estimate (o200k tokenizer, labelled "estimated").
 - Lint rules with severity (error/warn/info) and a fix hint each.

@@ -33,7 +33,7 @@ export interface Listing {
 /** Handle an incoming server message that is a request to us (ping, roots, sampling...). */
 export function replyToServerRequest(msg: { id: unknown; method: string }): object {
   if (msg.method === 'ping') return { jsonrpc: '2.0', id: msg.id, result: {} };
-  return { jsonrpc: '2.0', id: msg.id, error: { code: -32601, message: `mcp-score does not support ${msg.method}` } };
+  return { jsonrpc: '2.0', id: msg.id, error: { code: -32601, message: `mcp-toolscore does not support ${msg.method}` } };
 }
 
 async function paginate<T>(rpc: Rpc, method: string, key: string): Promise<T[]> {
@@ -56,7 +56,7 @@ export async function listServer(rpc: Rpc): Promise<Listing> {
   const init = await rpc.request('initialize', {
     protocolVersion: PROTOCOL_VERSION,
     capabilities: {},
-    clientInfo: { name: 'mcp-score', version: VERSION },
+    clientInfo: { name: 'mcp-toolscore', version: VERSION },
   });
   await rpc.notify('notifications/initialized');
 

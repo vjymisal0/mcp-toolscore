@@ -1,4 +1,4 @@
-# mcp-score Implementation Plan
+# mcp-toolscore Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
@@ -59,7 +59,7 @@
 - [ ] Implement with SDK `Client`, `StdioClientTransport` (stderr `'pipe'`, keep last 20 lines), `StreamableHTTPClientTransport`; loop `listTools({cursor})`; prompts/resources counted only if capabilities advertise them, errors ignored; always `close()`; PASS.
 
 ### Task 5: CLI + gates
-**Files:** `src/cli.ts`, `src/index.ts`, `bin/mcp-score.js`, `test/cli.test.ts`
+**Files:** `src/cli.ts`, `src/index.ts`, `bin/mcp-toolscore.js`, `test/cli.test.ts`
 **Consumes:** all above. **Produces:** `run(argv: string[], io:{stdout,stderr}): Promise<number>`
 - Flags: `--url`, `--file`, `-- <cmd...>`, `--json`, `--markdown`, `--badge <path>`, `--max-tokens N`, `--min-score N`, `--fail-on error|warn|never` (default `error`), `--timeout ms`, `--no-color`, `-h`, `-v`.
 - [ ] Tests: `--file` clean → 0; `--min-score 101` → 1; `--fail-on error` with error finding → 1; `--json` parses; `connect-fails` (nonexistent command) → 2 and stderr has no `at ` stack lines; `timeout` (fixture `hang.mjs`, `--timeout 1000`) → 2.
@@ -67,6 +67,6 @@
 
 ### Task 6: Action + README + real-world check
 **Files:** `action.yml`, `README.md`, `LICENSE`
-- [ ] Composite action: inputs `command`, `url`, `file`, `max-tokens`, `min-score`, `fail-on`; runs `npx -y mcp-score@<ver> --markdown ...`, appends to `$GITHUB_STEP_SUMMARY`.
+- [ ] Composite action: inputs `command`, `url`, `file`, `max-tokens`, `min-score`, `fail-on`; runs `npx -y mcp-toolscore@<ver> --markdown ...`, appends to `$GITHUB_STEP_SUMMARY`.
 - [ ] `npm run build && npm pack --dry-run` lists only `dist`, `bin`, `action.yml`, README, LICENSE.
-- [ ] Run against a real published server: `node bin/mcp-score.js -- npx -y @modelcontextprotocol/server-everything` → report prints, exit 0/1.
+- [ ] Run against a real published server: `node bin/mcp-toolscore.js -- npx -y @modelcontextprotocol/server-everything` → report prints, exit 0/1.
