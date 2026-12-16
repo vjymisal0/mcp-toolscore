@@ -2,7 +2,15 @@
   "name": "mcp-toolscore",
   "version": "0.1.0",
   "description": "Lighthouse for MCP servers: measure the context tokens your tool definitions cost, lint tool quality, get a 0-100 score, and fail CI past a budget.",
-  "author": "vjymisal0",
+  "author": {
+    "name": "Vijay Misal",
+    "email": "misalvijay153@gmail.com",
+    "url": "https://github.com/vjymisal0"
+  },
+  "funding": [
+    "https://github.com/sponsors/vjymisal0",
+    "https://buymeacoffee.com/vjymisal0"
+  ],
   "homepage": "https://github.com/vjymisal0/mcp-toolscore#readme",
   "repository": {
     "type": "git",
@@ -28,10 +36,11 @@
     "dist",
     "bin",
     "action.yml",
-    "THIRD_PARTY_NOTICES.md"
+    "THIRD_PARTY_NOTICES.md",
+    "CHANGELOG.md"
   ],
   "engines": {
-    "node": ">=18"
+    "node": ">=20"
   },
   "scripts": {
     "build": "node scripts/build.mjs && tsc -p tsconfig.json --emitDeclarationOnly",
