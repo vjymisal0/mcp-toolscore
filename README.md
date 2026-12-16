@@ -1,5 +1,10 @@
 # mcp-toolscore
 
+[![npm version](https://img.shields.io/npm/v/mcp-toolscore.svg)](https://www.npmjs.com/package/mcp-toolscore)
+[![npm downloads](https://img.shields.io/npm/dm/mcp-toolscore.svg)](https://www.npmjs.com/package/mcp-toolscore)
+[![CI](https://github.com/vjymisal0/mcp-toolscore/actions/workflows/ci.yml/badge.svg)](https://github.com/vjymisal0/mcp-toolscore/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 **Lighthouse for MCP servers.** Measure how many context tokens your tool definitions cost, lint them for the mistakes that make models pick the wrong tool, get a 0–100 score, and fail CI when a PR makes things worse.
 
 ```
@@ -116,3 +121,7 @@ console.log(report.score, report.totalTokens);
 ## License
 
 MIT
+
+## Support
+
+[Sponsor this project on GitHub](https://github.com/sponsors/vjymisal0) or [buy me a coffee](https://buymeacoffee.com/vjymisal0).
