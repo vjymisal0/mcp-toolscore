@@ -1,4 +1,4 @@
-import crossSpawn from 'cross-spawn';
+import { spawn as crossSpawn } from 'cross-spawn';
 import { spawn, type ChildProcess } from 'node:child_process';
 import { replyToServerRequest, RpcError, type Rpc } from './protocol.js';
 
