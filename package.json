@@ -68,7 +68,7 @@
   "devDependencies": {
     "@modelcontextprotocol/sdk": "^1.32.2",
     "@types/cross-spawn": "^6.0.6",
-    "@types/node": "^20.19.43",
+    "@types/node": "^26.6.12",
     "cross-spawn": "^7.1.2",
     "esbuild": "^0.28.2",
     "gpt-tokenizer": "^4.1.2",
