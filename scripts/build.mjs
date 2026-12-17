@@ -11,7 +11,7 @@ await build({
   bundle: true,
   platform: 'node',
   format: 'esm',
-  target: 'node18',
+  target: 'node20',
   minifyWhitespace: true,
   minifySyntax: true,
   legalComments: 'none',
